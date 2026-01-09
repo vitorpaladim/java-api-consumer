@@ -1,9 +1,10 @@
-package days.Day1API;
+package Challenge;
 
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.List;
 
 public class TmdbAPI {
     public static void main(String[] args) throws Exception{
@@ -18,7 +19,20 @@ public class TmdbAPI {
                 .build();
 
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-        System.out.println(response.body());
+        String json = response.body();
+
+        ExtratorDeConteudo extrator = new ExtratorDeConteudo();
+        List<Filme> filmes = extrator.extrairConteudos(json);
+
+        for (Filme filme : filmes){
+            System.out.println("TÍTULO: " + filme.getTitulo());
+            System.out.println("ANO: " + filme.getAno());
+            System.out.println("NOTA: " + filme.getNota());
+            System.out.println("POSTER: " + filme.getUrlImagem());
+            System.out.println("====================================");
+        }
+
+
 
 
 
